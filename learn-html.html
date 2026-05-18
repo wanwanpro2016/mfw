@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML 배우기</title>
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-footer: #94a3b8;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dim: #e0e7ff;
+      --h3-color: #0369a1;
+      --nav-bg: #3730a3;
+      --nav-link: #c7d2fe;
+      --shadow: rgba(0,0,0,0.07);
+      --header-grad: linear-gradient(135deg, #4f46e5, #06b6d4);
+      --pre-bg: #1e293b;
+      --pre-color: #7dd3fc;
+      --tag-bg: #e0e7ff;
+      --tag-color: #3730a3;
+      --th-bg: #4f46e5;
+      --table-even: #f8faff;
+      --table-hover: #eef2ff;
+      --td-color: #334155;
+      --congrats-from: #ecfdf5;
+      --congrats-to: #d1fae5;
+      --congrats-border: #10b981;
+      --congrats-text: #065f46;
+      --toggle-bg: #ffffff;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-footer: #64748b;
+      --border: #334155;
+      --primary: #818cf8;
+      --primary-dim: #1e1b4b;
+      --h3-color: #38bdf8;
+      --nav-bg: #1e1b4b;
+      --nav-link: #a5b4fc;
+      --shadow: rgba(0,0,0,0.35);
+      --header-grad: linear-gradient(135deg, #312e81, #0e7490);
+      --pre-bg: #020617;
+      --pre-color: #93c5fd;
+      --tag-bg: #1e1b4b;
+      --tag-color: #a5b4fc;
+      --th-bg: #312e81;
+      --table-even: #243047;
+      --table-hover: #2d3a52;
+      --td-color: #cbd5e1;
+      --congrats-from: #052e16;
+      --congrats-to: #064e3b;
+      --congrats-border: #34d399;
+      --congrats-text: #a7f3d0;
+      --toggle-bg: #1e293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--toggle-bg);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    header {
+      background: var(--header-grad);
+      color: white;
+      text-align: center;
+      padding: 50px 20px 30px;
+    }
+    header h1 { font-size: 2.2rem; margin-bottom: 8px; }
+    header p { opacity: 0.9; font-size: 1rem; }
+
+    nav {
+      background: var(--nav-bg);
+      text-align: center;
+      padding: 12px;
+      transition: background-color 0.3s;
+    }
+    nav a {
+      color: var(--nav-link);
+      text-decoration: none;
+      margin: 0 14px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: white; }
+
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px var(--shadow);
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-dim);
+      transition: color 0.3s, border-color 0.3s;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--h3-color);
+      margin: 22px 0 10px;
+      transition: color 0.3s;
+    }
+
+    p { color: var(--text-muted); margin-bottom: 10px; transition: color 0.3s; }
+
+    pre {
+      background: var(--pre-bg);
+      color: var(--pre-color);
+      padding: 18px 20px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      margin: 14px 0;
+      line-height: 1.7;
+      font-family: 'Consolas', 'Courier New', monospace;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    ul, ol { padding-left: 22px; color: var(--text-muted); transition: color 0.3s; }
+    ul li, ol li { margin-bottom: 6px; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 14px 0;
+    }
+    th {
+      background: var(--th-bg);
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.9rem;
+      transition: background-color 0.3s;
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--td-color);
+      transition: background-color 0.2s, color 0.3s, border-color 0.3s;
+    }
+    tr:nth-child(even) td { background: var(--table-even); }
+    tr:hover td { background: var(--table-hover); }
+
+    a { color: var(--primary); text-decoration: none; transition: color 0.3s; }
+    a:hover { text-decoration: underline; }
+
+    .tag-label {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-size: 0.85rem;
+      font-family: 'Consolas', monospace;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .congrats {
+      background: linear-gradient(135deg, var(--congrats-from), var(--congrats-to));
+      border-left: 4px solid var(--congrats-border);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-top: 10px;
+      color: var(--congrats-text);
+      transition: background 0.3s, color 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-footer);
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="themeToggle">
+    <span id="themeIcon">🌙</span>
+    <span id="themeLabel">다크</span>
+  </button>
+
+  <header>
+    <h1>📖 HTML 배우기</h1>
+    <p>HTML의 기본 개념을 쉽게 익혀봅시다.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">홈</a>
+    <a href="learn-html.html">HTML 배우기</a>
+    <a href="airport-words.html">✈️ 공항 단어장</a>
+  </nav>
+
+  <main>
+
+    <div class="section">
+      <h2>HTML이란 무엇인가?</h2>
+      <p>HTML은 <b>HyperText Markup Language</b>의 줄임말입니다.<br>
+      웹페이지의 <b>뼈대(구조)</b>를 만드는 언어입니다.<br>
+      CSS는 디자인, JavaScript는 동작을 담당하고, HTML은 내용과 구조를 담당합니다.</p>
+    </div>
+
+    <div class="section">
+      <h2>1. HTML의 기본 구조</h2>
+      <p>모든 HTML 파일은 아래와 같은 구조로 시작합니다.</p>
+      <pre>
+&lt;!DOCTYPE html&gt;        ← "이 파일은 HTML5입니다" 라고 선언
+&lt;html&gt;                 ← HTML 문서의 시작
+  &lt;head&gt;               ← 브라우저에게 전달하는 정보 (화면에 안 보임)
+    &lt;meta charset="UTF-8"&gt;   ← 한글이 깨지지 않도록 설정
+    &lt;title&gt;탭에 표시될 제목&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;               ← 실제로 화면에 보이는 내용
+    여기에 내용을 작성합니다.
+  &lt;/body&gt;
+&lt;/html&gt;                ← HTML 문서의 끝
+      </pre>
+    </div>
+
+    <div class="section">
+      <h2>2. 태그(Tag)란?</h2>
+      <p>HTML은 <b>태그</b>라는 명령어로 이루어져 있습니다.<br>
+      태그는 꺾쇠괄호 <b>&lt; &gt;</b> 로 감싸며, 대부분 <b>여는 태그</b>와 <b>닫는 태그</b>가 쌍을 이룹니다.</p>
+      <pre>
+&lt;p&gt;안녕하세요&lt;/p&gt;
+  ↑            ↑
+여는 태그    닫는 태그 (슬래시 /가 붙음)
+      </pre>
+    </div>
+
+    <div class="section">
+      <h2>3. 자주 쓰는 태그들</h2>
+
+      <h3>제목 태그: h1 ~ h6</h3>
+      <p>숫자가 작을수록 크고 굵게 표시됩니다.</p>
+      <h1>h1 - 가장 큰 제목</h1>
+      <h2>h2 - 두 번째 제목</h2>
+      <h3>h3 - 세 번째 제목</h3>
+
+      <h3>문단 태그: <span class="tag-label">&lt;p&gt;</span></h3>
+      <p>p 태그는 문단(paragraph)을 만듭니다. 자동으로 위아래 여백이 생깁니다.</p>
+      <p>이것은 두 번째 문단입니다.</p>
+
+      <h3>줄바꿈: <span class="tag-label">&lt;br&gt;</span></h3>
+      <p>br 태그는 닫는 태그 없이 혼자 씁니다.<br>
+      이 줄은 br 태그로 줄바꿈 된 것입니다.<br>
+      또 한 번 줄바꿈 했습니다.</p>
+
+      <h3>굵게, 기울임: <span class="tag-label">&lt;b&gt;</span>, <span class="tag-label">&lt;i&gt;</span></h3>
+      <p>
+        <b>이 글자는 굵게(b 태그)</b> 표시됩니다.<br>
+        <i>이 글자는 기울임(i 태그)</i> 표시됩니다.<br>
+        <b><i>굵게 + 기울임을 같이 쓸 수도 있습니다.</i></b>
+      </p>
+
+      <h3>링크: <span class="tag-label">&lt;a&gt;</span></h3>
+      <p>a 태그는 다른 페이지로 이동하는 링크를 만듭니다.</p>
+      <pre>
+&lt;a href="https://www.naver.com"&gt;네이버로 이동&lt;/a&gt;
+        ↑
+   href 속성에 이동할 주소를 씁니다
+      </pre>
+      <p>결과: <a href="https://www.naver.com" target="_blank">네이버로 이동</a></p>
+
+      <h3>이미지: <span class="tag-label">&lt;img&gt;</span></h3>
+      <p>img 태그는 이미지를 보여줍니다. 닫는 태그가 없습니다.</p>
+      <pre>
+&lt;img src="이미지파일.jpg" alt="이미지 설명"&gt;
+      ↑                    ↑
+  이미지 경로          이미지가 안 보일 때 표시할 텍스트
+      </pre>
+
+      <h3>목록: <span class="tag-label">&lt;ul&gt;</span>, <span class="tag-label">&lt;ol&gt;</span>, <span class="tag-label">&lt;li&gt;</span></h3>
+      <p><b>ul</b> - 순서 없는 목록 (점으로 표시)</p>
+      <ul>
+        <li>사과</li>
+        <li>바나나</li>
+        <li>딸기</li>
+      </ul>
+      <p><b>ol</b> - 순서 있는 목록 (번호로 표시)</p>
+      <ol>
+        <li>첫 번째</li>
+        <li>두 번째</li>
+        <li>세 번째</li>
+      </ol>
+
+      <h3>표: <span class="tag-label">&lt;table&gt;</span></h3>
+      <pre>
+&lt;table&gt;          ← 표 전체
+  &lt;tr&gt;           ← 행(가로줄)
+    &lt;th&gt;이름&lt;/th&gt;  ← 제목 칸 (굵게 표시)
+    &lt;th&gt;나이&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;홍길동&lt;/td&gt;  ← 일반 칸
+    &lt;td&gt;25&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+      </pre>
+      <p>결과:</p>
+      <table>
+        <tr><th>이름</th><th>나이</th><th>직업</th></tr>
+        <tr><td>홍길동</td><td>25</td><td>개발자</td></tr>
+        <tr><td>김철수</td><td>30</td><td>디자이너</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>4. 속성(Attribute)이란?</h2>
+      <p>태그에 추가 정보를 넣을 때 <b>속성</b>을 사용합니다.<br>
+      속성은 여는 태그 안에 <b>이름="값"</b> 형태로 씁니다.</p>
+      <pre>
+&lt;a href="https://naver.com" target="_blank"&gt;링크&lt;/a&gt;
+    ↑                        ↑
+ href 속성               target 속성 (새 탭에서 열기)
+      </pre>
+    </div>
+
+    <div class="section">
+      <h2>5. 주석</h2>
+      <p>주석은 화면에 보이지 않는 메모입니다. 코드를 설명할 때 씁니다.</p>
+      <pre>&lt;!-- 이것은 주석입니다. 브라우저에 표시되지 않습니다. --&gt;</pre>
+    </div>
+
+    <div class="section">
+      <h2>정리: 닫는 태그가 없는 태그들</h2>
+      <p>대부분의 태그는 여닫는 쌍이 있지만, 아래 태그들은 혼자 씁니다.</p>
+      <ul>
+        <li><span class="tag-label">&lt;br&gt;</span> — 줄바꿈</li>
+        <li><span class="tag-label">&lt;hr&gt;</span> — 구분선</li>
+        <li><span class="tag-label">&lt;img&gt;</span> — 이미지</li>
+        <li><span class="tag-label">&lt;meta&gt;</span> — 문서 정보</li>
+        <li><span class="tag-label">&lt;input&gt;</span> — 입력창</li>
+      </ul>
+    </div>
+
+    <div class="congrats">
+      <b>🎉 축하합니다! HTML의 기본을 배웠습니다.</b><br>
+      이제 <a href="index.html">나의 첫 웹페이지</a>로 돌아가서 직접 수정해 보세요!
+    </div>
+
+  </main>
+
+  <footer>© 2026 나의 첫 웹페이지</footer>
+
+  <script>
+    const btn   = document.getElementById('themeToggle');
+    const icon  = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      icon.textContent  = dark ? '☀️' : '🌙';
+      label.textContent = dark ? '라이트' : '다크';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+
+    applyTheme(localStorage.getItem('theme') === 'dark');
+
+    btn.addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>나의 첫 웹페이지</title>
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-footer: #94a3b8;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dim: #e0e7ff;
+      --nav-bg: #3730a3;
+      --nav-link: #c7d2fe;
+      --shadow: rgba(0,0,0,0.07);
+      --header-grad: linear-gradient(135deg, #4f46e5, #06b6d4);
+      --toggle-bg: #ffffff;
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-footer: #64748b;
+      --border: #334155;
+      --primary: #818cf8;
+      --primary-dim: #1e1b4b;
+      --nav-bg: #1e1b4b;
+      --nav-link: #a5b4fc;
+      --shadow: rgba(0,0,0,0.35);
+      --header-grad: linear-gradient(135deg, #312e81, #0e7490);
+      --toggle-bg: #1e293b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--toggle-bg);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 2px 10px var(--shadow);
+      transition: all 0.2s;
+    }
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    header {
+      background: var(--header-grad);
+      color: white;
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 10px; }
+    header p { font-size: 1.1rem; opacity: 0.9; }
+
+    nav {
+      background: var(--nav-bg);
+      text-align: center;
+      padding: 12px;
+      transition: background-color 0.3s;
+    }
+    nav a {
+      color: var(--nav-link);
+      text-decoration: none;
+      margin: 0 14px;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: white; }
+
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px var(--shadow);
+      transition: background-color 0.3s, box-shadow 0.3s;
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-dim);
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .card p { color: var(--text-muted); transition: color 0.3s; }
+
+    ul { padding-left: 20px; color: var(--text-muted); transition: color 0.3s; }
+    ul li { margin-bottom: 6px; }
+
+    a { color: var(--primary); text-decoration: none; transition: color 0.3s; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-footer);
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="theme-toggle" id="themeToggle">
+    <span id="themeIcon">🌙</span>
+    <span id="themeLabel">다크</span>
+  </button>
+
+  <header>
+    <h1>안녕하세요! 안녕하세요~ 👋</h1>
+    <p>저의 첫 번째 웹페이지에 오신 것을 환영합니다.</p>
+  </header>
+
+  <nav>
+    <a href="index.html">홈</a>
+    <a href="learn-html.html">HTML 배우기</a>
+    <a href="airport-words.html">✈️ 공항 단어장</a>
+  </nav>
+
+  <main>
+    <div class="card">
+      <h2>나는 누구인가?</h2>
+      <p>저는 웹 개발을 배우고 있는 사람입니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>나의 관심사</h2>
+      <ul>
+        <li>웹 개발</li>
+        <li>프로그래밍</li>
+        <li>새로운 것 배우기</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>연락하기</h2>
+      <p>이메일: <a href="mailto:alphiper@naver.com">alphiper@naver.com</a></p>
+    </div>
+  </main>
+
+  <footer>© 2026 나의 첫 웹페이지</footer>
+
+  <script>
+    const btn   = document.getElementById('themeToggle');
+    const icon  = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      icon.textContent  = dark ? '☀️' : '🌙';
+      label.textContent = dark ? '라이트' : '다크';
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }
+
+    applyTheme(localStorage.getItem('theme') === 'dark');
+
+    btn.addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+  </script>
+
+</body>
+</html>
